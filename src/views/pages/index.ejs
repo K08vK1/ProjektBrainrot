@@ -1,0 +1,24 @@
+    <%- include('../partials/header') %>
+
+    <ul>
+        <form action="/" method="GET" style="margin-bottom: 20px;">
+        <input type="text" name="search" placeholder="Szukaj..." value="<%= search %>">
+        
+        <select name="sort" onchange="this.form.submit()">
+            <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Od najnowszych</option>
+            <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>Od najstarszych</option>
+        </select>
+        
+        <button type="submit">Filtruj</button>
+        <a href="/">Wyczyść</a>
+        </form>
+        <% brainrots.forEach(brainrot => { %>
+            <li>
+                <b><%= brainrot.title %></b> - <%= brainrot.content %>
+                <a href="/edit/<%= brainrot._id %>">Edytuj</a>
+                <a href="/delete/<%= brainrot._id %>">Usuń</a>
+            </li>
+        <% }) %>
+    </ul>
+
+    <%- include('../partials/footer') %>

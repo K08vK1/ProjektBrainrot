@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+
+<h2>Dodaj Nowego Brainrota</h2>
+
+<form action="/add" method="POST">
+    <div>
+        <h3><label for="title">Tytuł:</label></h3>
+        <input type="text" id="title" name="title" required><br><br>
+    </div>
+    <div>
+        <h3><label for="content">Opis:</label></h3>
+        <textarea id="content" name="content" required></textarea><br><br>
+    </div>
+    <button type="submit">Dodaj Brainrota</button>
+</form>
+
+<%- include('../partials/footer') %>
